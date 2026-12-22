@@ -53,6 +53,7 @@ export default function Home() {
           </p>
           <div className="intro-links">
             <a href="#projects">View projects</a>
+            <a href={profile.resume} download>Download résumé</a>
             <a href={profile.github}>GitHub</a>
             <a href={profile.linkedin}>LinkedIn</a>
           </div>

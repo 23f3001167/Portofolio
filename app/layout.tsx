@@ -1,3 +1,4 @@
+import Guide from "@/components/Guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -32,6 +33,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </span>
           <Link href="#top">Back to top</Link>
         </footer>
+        <Guide />
       </body>
     </html>
   );
