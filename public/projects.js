@@ -81,7 +81,7 @@ more.onclick=()=>{
   more.setAttribute('aria-expanded',String(!open));
   more.firstChild.textContent=open?'View all projects ':'Show fewer ';
   document.querySelectorAll('.card:nth-child(n+4)').forEach(el=>el.hidden=open);
-  if(!open) document.querySelector('.card:nth-child(4)').scrollIntoView({block:'nearest'});
+  if(!open) document.querySelector('.card:nth-child(4)').scrollIntoView({block:innerWidth < 790 ? 'center' : 'nearest'});
 };
 const theme=$('#theme');
 const root=document.documentElement;

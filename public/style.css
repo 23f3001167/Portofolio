@@ -19,7 +19,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper)
 .bar,.heading,footer{justify-content:space-between}
 .bar{height:82px;position:relative}
 .logo{font-size:36px;font-weight:700;line-height:1;letter-spacing:-.105em;color:var(--ink);padding-right:8px}
-.logo span,h1 span,h2 span,article b,.address{color:var(--accent)}
+.logo span{margin-left:.04em}.logo span,h1 span,h2 span,article b,.address{color:var(--accent)}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:38px;font-size:15px}
 nav a{position:relative;font-weight:700;color:var(--soft);letter-spacing:-.02em}
 nav a[aria-current]{color:var(--accent)}
@@ -43,7 +43,7 @@ nav a[aria-current]:after{content:"";position:absolute;bottom:-8px;left:calc(50%
 .status{gap:10px;font-size:14px;color:var(--soft);font-weight:400;letter-spacing:.005em;margin:0 0 20px 4px}
 .status i{width:8px;height:8px;border-radius:50%;background:#14b775;box-shadow:0 0 0 5px #17c1801a}
 h1,h2,h3,.role{font-weight:700;line-height:1.1}
-h1{font-size:clamp(52px,6.58vw,92px);letter-spacing:-.079em;margin-left:-.055em;white-space:nowrap}
+h1{font-size:clamp(52px,6.58vw,92px);letter-spacing:-.068em;word-spacing:.025em;margin-left:-.055em;white-space:nowrap}
 .role{font-size:clamp(21px,2.1vw,30px);letter-spacing:-.045em;color:var(--accent);margin-top:12px}
 .lede,.columns p,article p,#contact p,#story p,.card p,li{color:var(--soft);line-height:1.65}
 .lede{max-width:465px;font-size:clamp(17px,1.31vw,19px);margin-top:21px;letter-spacing:-.012em}
@@ -61,7 +61,7 @@ figcaption{position:absolute;bottom:0;right:5%;gap:8px;color:var(--soft);font-si
 #motion svg{width:13px;height:13px;stroke-width:3}
 section{padding:76px 0 86px;border-top:1px solid var(--line)}
 #projects{padding-top:54px}
-h2{font-size:clamp(34px,3.25vw,48px);letter-spacing:-.062em}
+h2{font-size:clamp(34px,3.25vw,48px);letter-spacing:-.053em}
 #more,footer a{gap:9px;color:var(--accent);font-weight:700;font-size:15px}
 #more:hover,.address:hover{color:var(--ink)}
 #more[aria-expanded=true] svg,footer a svg{transform:rotate(-90deg)}
@@ -70,7 +70,7 @@ footer a svg{transform:rotate(180deg)}
 .card{text-align:left;display:flex;flex-direction:column;position:relative;align-items:flex-start;border-radius:16px}
 .card[hidden]{display:none}
 .art{width:100%;overflow:hidden;border-radius:17px;background:var(--panel)}
-.art img,#story img{width:100%;display:block;aspect-ratio:1.68;object-fit:cover;transition:transform .5s ease}
+.art img,#story img{width:100%;height:auto;display:block;aspect-ratio:1.68;object-fit:cover;transition:transform .5s ease}
 .card:hover img{transform:scale(1.045)}
 .card strong,h3{font-size:23px;font-weight:700;letter-spacing:-.04em;line-height:1.28}
 .card strong{display:flex;justify-content:space-between;align-items:center;width:100%;margin:18px 0 8px;gap:10px}
@@ -100,7 +100,7 @@ dialog{color:var(--ink);background:var(--paper);padding:0;border:none;width:min(
 dialog::backdrop{background:#090f26a8;backdrop-filter:blur(4px)}
 #close{position:absolute;top:14px;right:14px;background:var(--paper)}
 .details{padding:28px}
-#story img{max-height:240px}
+#story img{max-height:280px}
 #story h2{font-size:34px}
 #story p{margin-top:16px}
 #story a{margin-top:24px;width:fit-content}
@@ -124,6 +124,6 @@ figure{width:min(100%,460px);margin-top:20px}figcaption{right:0}
 .social{margin-top:22px;gap:16px}.social div{padding-left:15px;font-size:13px}.social a{font-size:17px}
 section,#projects{padding:44px 0 54px}.address{font-size:5.8vw}footer,footer a{font-size:12px}footer a{gap:4px}.details{padding:22px}
 }
-@media(max-width:390px){.heading{flex-wrap:wrap;gap:10px}.actions{gap:4px}.ctas a{padding:0 13px}.social{gap:13px}footer{flex-wrap:wrap;gap:12px}}
+@media(max-width:390px){.heading{flex-wrap:wrap;gap:10px}.actions{gap:4px}.ctas a{padding:0 13px}.ctas{flex-wrap:wrap;max-width:100%}.social{gap:13px}footer{flex-wrap:wrap;gap:12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 main{overflow:clip}figure{overflow:clip}figure:focus-within{outline-offset:2px}canvas:focus-visible{outline-offset:-6px}#motion:focus-visible{outline-offset:0}
