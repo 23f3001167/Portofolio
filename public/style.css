@@ -127,3 +127,4 @@ section,#projects{padding:44px 0 54px}.address{font-size:5.8vw}footer,footer a{f
 @media(max-width:390px){.heading{flex-wrap:wrap;gap:10px}.actions{gap:4px}.ctas a{padding:0 13px}.ctas{flex-wrap:wrap;max-width:100%}.social{gap:13px}footer{flex-wrap:wrap;gap:12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 main{overflow:clip}figure{overflow:clip}figure:focus-within{outline-offset:2px}canvas:focus-visible{outline-offset:-6px}#motion:focus-visible{outline-offset:0}
+.card p{flex:1}
