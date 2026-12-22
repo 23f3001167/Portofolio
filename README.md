@@ -41,6 +41,7 @@ The tests read the output from the most recent build. Rebuild after changing con
 | `components/ProjectPreview.tsx` and `components/Preview.module.css` | Field count check, model comparison and simulated campus wallet |
 | `app/robots.ts` and `app/sitemap.ts` | Search engine discovery |
 | `public/Thanoj-Kumar-Resume.pdf` | Public résumé download |
+| `public/Thanoj-Kumar-CV.pdf` | Public CV download |
 | `tests/portfolio.test.mjs` | Build checks for navigation, project links and the résumé |
 | `vercel.json` | Vercel framework selection and HTTP headers |
 

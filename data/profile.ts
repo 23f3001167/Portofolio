@@ -7,6 +7,7 @@ export const profile = {
   github: "https://github.com/23f3001167",
   linkedin: "https://www.linkedin.com/in/thanoj-kumar-7446a12a4/",
   resume: "/Thanoj-Kumar-Resume.pdf",
+  cv: "/Thanoj-Kumar-CV.pdf",
   site: "https://thanoj-kumar.vercel.app",
 };
 

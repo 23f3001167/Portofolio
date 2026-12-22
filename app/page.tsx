@@ -101,6 +101,9 @@ export default function Home() {
           <CopyEmail />
           <a href={profile.github}>GitHub</a>
           <a href={profile.linkedin}>LinkedIn</a>
+          <a href={profile.cv} download>
+            Download CV
+          </a>
           <a href={profile.resume} download>
             Download résumé
           </a>

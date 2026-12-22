@@ -26,6 +26,7 @@ const commands = [
     kind: "Project",
   })),
   { label: "Download résumé", href: profile.resume, kind: "PDF" },
+  { label: "Download CV", href: profile.cv, kind: "PDF" },
   { label: "GitHub", href: profile.github, kind: "Profile" },
   { label: "LinkedIn", href: profile.linkedin, kind: "Profile" },
   { label: "Email Thanoj", href: "mailto:" + profile.email, kind: "Contact" },
@@ -162,6 +163,9 @@ export default function Navigation() {
             <button className="theme" onClick={switchTheme}>
               {light ? "Dark" : "Light"}
             </button>
+            <a className="nav-cv" href={profile.cv} download>
+              CV
+            </a>
             <a className="nav-resume" href={profile.resume} download>
               Résumé
             </a>

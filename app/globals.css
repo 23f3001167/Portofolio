@@ -136,6 +136,9 @@ nav {
   color: var(--body);
   font-weight: 400;
 }
+.nav-cv {
+  order: -1;
+}
 .nav-resume {
   order: -1;
 }
@@ -446,7 +449,7 @@ dialog::backdrop {
     font-size: 14px;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 850px) {
   .bar {
     height: 65px;
     justify-content: flex-end;
@@ -455,7 +458,7 @@ dialog::backdrop {
     border: none;
     padding: 0;
     width: 100%;
-    gap: 23px;
+    gap: 16px;
   }
   .nav-resume {
     margin-right: auto;

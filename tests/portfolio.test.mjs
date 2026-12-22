@@ -75,3 +75,12 @@ test("interactive demos are on their case studies", () => {
   assert.match(readPage("projects/digipay"), /Simulation/);
   assert.match(readPage("projects/apple-leaf-classifier"), /Classification model/);
 });
+
+test("both documents are available in navigation and contact", () => {
+  const html = readPage("index").split("</main>")[0];
+  for (const name of ["CV", "Resume"]) {
+    const path = "/Thanoj-Kumar-" + name + ".pdf";
+    assert.ok(html.split('href="' + path + '" download').length >= 3);
+    assert.equal(readFileSync(join("public", path)).toString("ascii", 0, 5), "%PDF-");
+  }
+});
