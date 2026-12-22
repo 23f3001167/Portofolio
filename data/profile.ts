@@ -1,0 +1,59 @@
+export const profile = {
+  name: "Malireddy Thanoj Kumar",
+  shortName: "Thanoj Kumar",
+  title: "AI Engineer & Full-Stack Developer",
+  location: "Kakinada, India",
+  email: "thanojkumar1379@gmail.com",
+  github: "https://github.com/23f3001167",
+  linkedin: "https://www.linkedin.com/in/thanoj-kumar-7446a12a4/",
+  resume: "/Thanoj-Kumar-Resume.pdf",
+  site: "https://thanoj-kumar.vercel.app",
+};
+
+export const experience = [
+  {
+    company: "Manuscripts",
+    position: "Forward Deployed Engineer Intern",
+    dates: "Oct 2026 – Present",
+    description:
+      "I build features for a school app using React, Fastify and PostgreSQL. I also work on a voice ordering assistant that keeps track of a customer’s order as they add, replace or remove items.",
+  },
+  {
+    company: "SRM University-AP",
+    position: "Research Intern",
+    dates: "Jun – Jul 2026",
+    description:
+      "During the Summer Intern Fellowship, I studied financial forecasting with Dr. Prabhujit Mohapatra. I proposed an attention layer for combining raw observations with recurrent features in RedRVFL.",
+  },
+  {
+    company: "IVIS International",
+    position: "Software Configuration & Testing Intern",
+    dates: "Feb – Apr 2026",
+    description:
+      "I configured software, ran manual test cases and documented the steps engineers needed to reproduce defects.",
+  },
+  {
+    company: "InternsElite",
+    position: "Data Science & Business Analytics Trainee",
+    dates: "Dec 2025 – Jan 2026",
+    description:
+      "I cleaned datasets in Python, trained regression and classification models, and presented my findings in charts and reports.",
+  },
+];
+
+export const education = [
+  { school: "RGUKT – IIIT Ongole", course: "B.Tech in Computer Science and Engineering" },
+  { school: "IIT Madras", course: "BS in Data Science and Applications" },
+];
+
+export const recognition = [
+  "National semi-finalist at Flipkart GRiD 8.0",
+  "Runner-up in the Data Science Track at Ideathon 3.0",
+  "Qualified for Round 2 of Mumbai Hacks",
+];
+
+export const skills = [
+  ["Applied AI", "Python, TensorFlow, scikit-learn, pandas, NumPy"],
+  ["Web development", "TypeScript, React, Node.js, FastAPI, Flask"],
+  ["Data & infrastructure", "SQL, PostgreSQL, Redis, Docker, Git"],
+];

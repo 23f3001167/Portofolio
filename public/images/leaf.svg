@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500"><defs>
- <radialGradient id="bg" cx="50%" cy="10%" r="88%"><stop stop-color="#3e784a"/><stop offset="1" stop-color="#0a231a"/></radialGradient>
- <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48V0H48" stroke="white" opacity=".1" fill="none"/></pattern>
- <linearGradient id="white" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#bcd7ff"/></linearGradient>
- <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="18"/></filter></defs>
- <path fill="url(#bg)" d="M0 0H840V500H0z"/><path fill="url(#grid)" d="M0 0H840V500H0z"/><g transform="rotate(32 420 250)"><path d="M420 46Q202 236 420 387Q638 236 420 46" fill="#acf184"/><path d="M420 46V387Q638 236 420 46" fill="#5ac575"/><path d="M420 430V90M420 180l-45-57M420 180l45-57M420 213l-52-57M420 213l52-57M420 246l-59-57M420 246l59-57M420 279l-66-57M420 279l66-57M420 312l-73-57M420 312l73-57M420 345l-80-57M420 345l80-57" stroke="#285b45" fill="none" stroke-width="5"/></g>
-<path d="M230 145V85h60m260 0h60v60m0 210v60h-60m-260 0h-60v-60" stroke="#fff" stroke-width="5" fill="none"/><path d="M180 250h480" stroke="#ebffc8" stroke-width="3"/></svg>

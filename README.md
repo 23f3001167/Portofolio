@@ -1,21 +1,52 @@
-# Thanoj Kumar · Portfolio
+# Thanoj Kumar • Portfolio
 
-Personal portfolio of Malireddy Thanoj Kumar. The project is a static site with a custom interactive mathematical sculpture, project case studies and a printable résumé.
+[Live site](https://thanoj-kumar.vercel.app) · [Project directory](https://thanoj-kumar.vercel.app/projects)
 
-## Local preview
+The portfolio uses the Next.js App Router, React and TypeScript. Next.js pre-renders the homepage and each case study. The navigation and theme switch run in the browser. The site uses local fonts and needs no API keys, database or external font requests.
 
-Run `python -m http.server 8080 --directory public` from the project root and open http://localhost:8080. No packages, database, API keys or build step are required.
+## Local development
 
-## Deploy
+Use Node.js 22.14 or newer and npm. From the repository root, run
 
-[Deploy to Vercel](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2F23f3001167%2FPortofolio)
+```sh
+npm ci
+npm run dev
+```
 
-Import this repository from the account that owns it, use the repository root and the Other preset, and serve `public` as the output directory. The production branch is `main`. The output directory is configured in vercel.json.
+Open [localhost:3000](http://localhost:3000). Run the following commands to check the types, build the production site, test the generated pages and serve the result.
 
-## Update
+```sh
+npm run typecheck
+npm run build
+npm test
+npm start
+```
 
-- Edit public/index.html for the introduction, experience, education and contact details.
-- Edit public/projects.js for project cards and case studies.
-- The rotating artwork is drawn locally by public/knot.js. It supports dragging, keyboard controls and reduced motion.
-- Replace public/Thanoj-Kumar-Resume.pdf to update the download. Review personal information before committing.
-- DM Sans is included under the SIL Open Font License in public/fonts/OFL.txt.
+The tests read the output from the most recent build. Rebuild after changing content.
+
+## Editing the portfolio
+
+| File | Purpose |
+| --- | --- |
+| `data/profile.ts` | Name, contact links, work history, degrees, achievements and skills |
+| `data/projects.ts` | Project descriptions, stack, repository and URL slug for each case study |
+| `app/layout.tsx` | Shared navigation, footer, fonts and metadata |
+| `app/page.tsx` | Homepage content and section order |
+| `app/projects/page.tsx` | All projects |
+| `app/projects/[slug]/page.tsx` | Individual case studies and static route generation |
+| `app/globals.css` | Colors, typography, light and dark themes, responsive layouts |
+| `components/Navigation.tsx` | Mobile menu and theme preference |
+| `components/ProjectCard.tsx` | Homepage project links |
+| `components/ProjectPreview.tsx` and `components/Preview.module.css` | Small interface concepts and the model comparison chart |
+| `app/robots.ts` and `app/sitemap.ts` | Search engine discovery |
+| `public/Thanoj-Kumar-Resume.pdf` | Public résumé download |
+| `tests/portfolio.test.mjs` | Build checks for navigation, project links and the résumé |
+| `vercel.json` | Vercel framework selection and HTTP headers |
+
+Add a project with a unique lowercase slug in `data/projects.ts`. A project with a preview also appears on the homepage. Keep any chart values in sync with the exported evaluation results. The FieldSathi and DigiPay previews use illustrative data.
+
+## Deployment
+
+The Vercel project `thanoj-kumar` follows the GitHub production branch `main`. Use the Next.js preset and default output directory. The repository root contains the app. After pushing, confirm the production deployment points to the new commit.
+
+Only commit public information. Keep dependencies, environment files and build artifacts out of version control. DM Sans is licensed under the SIL Open Font License in `public/fonts/OFL.txt`. Newsreader is bundled through Fontsource.

@@ -1,0 +1,137 @@
+.preview {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1.64;
+  overflow: hidden;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.preview > div {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 3cqw;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.preview small {
+  font-size: 2.6cqw;
+}
+.preview strong {
+  font-size: 3.8cqw;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.row span {
+  font-weight: 700;
+}
+
+.report,
+.chart,
+.screen {
+  width: 74%;
+  border-radius: 2.3cqw;
+  box-shadow:
+    0 4cqw 8cqw #10202017,
+    0 1cqw 2cqw #14222309;
+  padding: 4.2cqw;
+}
+
+.field {
+  background: #d3e6de;
+  color: #174535;
+}
+.report {
+  background: #fff;
+}
+.report > .row:first-child {
+  padding-bottom: 2.4cqw;
+  border-bottom: 1px solid #e6ebe8;
+}
+.report h4 {
+  font-size: 4cqw;
+  margin: 2.8cqw 0 1.7cqw;
+  letter-spacing: -0.04em;
+}
+.report .row + .row {
+  margin-top: 0.8cqw;
+}
+.flag {
+  margin-top: 2.7cqw;
+  padding: 1.5cqw 2cqw;
+  color: #784009;
+  background: #fff1d4;
+  border-radius: 1cqw;
+  font-size: 2.7cqw;
+}
+
+.accuracy {
+  background: #212f43;
+  color: #f3f8ff;
+}
+.chart {
+  background: #2b3e57;
+  border: 1px solid #ffffff24;
+}
+.chart small {
+  color: #c2d0df;
+}
+.metric {
+  margin-top: 3.6cqw;
+}
+.track {
+  margin-top: 1cqw;
+  border-radius: 1cqw;
+  background: #ffffff15;
+}
+.track > div {
+  height: 1.8cqw;
+  background: #9cb7da;
+  border-radius: inherit;
+}
+.metric:last-child .track > div {
+  background: #80e5c7;
+}
+
+.wallet {
+  background: #e6dfd6;
+  color: #32272a;
+}
+.screen {
+  width: 60%;
+  margin-top: 6cqw;
+  background: #fffcf8;
+  border: 0.8cqw solid #c6b8a9;
+  border-radius: 4cqw;
+  padding-bottom: 8cqw;
+}
+.screen strong {
+  font-size: 3.3cqw;
+}
+.screen > .row:first-child strong {
+  color: #723523;
+  font-size: 4.2cqw;
+}
+.balance {
+  color: #ffefe9;
+  background: #803e2d;
+  margin: 2.7cqw 0 3cqw;
+  border-radius: 1.8cqw;
+  padding: 3cqw;
+  font-size: 2.7cqw;
+}
+.balance b {
+  display: block;
+  color: white;
+  font-size: 5.4cqw;
+  margin-top: 0.7cqw;
+}
+.screen > strong ~ .row {
+  margin-top: 2cqw;
+}
