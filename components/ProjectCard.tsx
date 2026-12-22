@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import type { Project } from "@/data/projects";
-import ProjectPreview from "./ProjectPreview";
 
 export default function ProjectCard({ project }: { project: Project }) {
   const href = "/projects/" + project.slug;
@@ -12,7 +11,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <Link href={href}>{project.title}</Link>
       </h3>
       <p>{project.summary}</p>
-      {project.preview && <ProjectPreview kind={project.preview} />}
+
       <div className="tags">
         {project.tools.map((t) => (
           <span key={t}>{t}</span>
@@ -25,7 +24,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           </a>
         )}
         <Link href={href} aria-label={"View " + project.title + " details"}>
-          View details →
+          View project
         </Link>
       </div>
     </article>

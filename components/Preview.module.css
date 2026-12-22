@@ -8,7 +8,9 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  font: 400 0.81rem/1.5 var(--mono);
+  font:
+    400 0.81rem/1.5 "DM Sans",
+    sans-serif;
   min-height: 178px;
 }
 .row,
@@ -68,7 +70,7 @@
   background: var(--border);
 }
 .track div {
-  background: linear-gradient(90deg, var(--accent), var(--blue));
+  background: var(--accent);
   height: 100%;
   border-radius: inherit;
 }

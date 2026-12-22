@@ -38,7 +38,7 @@ export const experience = [
   {
     company: "InternsElite",
     position: "Data Science & Business Analytics Trainee",
-    dates: "Dec 2025 – Jan 2026",
+    dates: "Dec 2025 – Feb 2026",
     tools: ["Python", "pandas", "scikit-learn", "Data visualization"],
     description:
       "I cleaned datasets in Python, trained regression and classification models, and presented my findings in charts and reports",
@@ -51,9 +51,9 @@ export const education = [
 ];
 
 export const recognition = [
-  { event: "Flipkart GRiD 8.0", result: "National semi-finalist" },
-  { event: "Ideathon 3.0", result: "Data Science runner-up" },
-  { event: "Mumbai Hacks", result: "Qualified for Round 2" },
+  { event: "Flipkart GRiD 8.0", result: "National semi-finalist in the AI Engineering track" },
+  { event: "Ideathon 3.0", result: "Runner-up in Data Science at RV University, Bengaluru" },
+  { event: "MumbaiHacks 2025", result: "Round 2 participant in the agentic AI hackathon" },
 ];
 
 export const skills = [
@@ -63,4 +63,11 @@ export const skills = [
   ["Data", "PostgreSQL, SQLite, Redis, SQLAlchemy, pandas, NumPy"],
   ["NLP", "BM25, Transformers, FAISS, Intent classification, Voice assistants"],
   ["Tools", "Git, GitHub, Docker, Jupyter, VS Code, Celery"],
+];
+
+export const courses = [
+  ["InternsElite", "Data Science & Business Analytics · Industrial training, 2026"],
+  ["Google via Coursera", "System Administration and IT Infrastructure Services · 2021"],
+  ["Google via Coursera", "IT Security — Defense against the Digital Dark Arts · 2021"],
+  ["Great Learning Academy", "Python for Machine Learning · 2021"],
 ];

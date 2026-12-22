@@ -1,178 +1,111 @@
 import Link from "next/link";
 import ProjectCard from "@/components/ProjectCard";
-import Editor from "@/components/Editor";
-import { Experience, Skills, CopyEmail } from "@/components/InteractiveSections";
-import { education, experience, profile, recognition } from "@/data/profile";
+import { Skills, CopyEmail } from "@/components/InteractiveSections";
+import { education, experience, profile, recognition, courses } from "@/data/profile";
 import { featured, projects } from "@/data/projects";
 
-function SectionTitle({ label, title }: { label: string; title: string }) {
-  return (
-    <div className="section-title">
-      <p className="eyebrow">{label}</p>
-      <h2>{title}</h2>
-    </div>
-  );
-}
-
 export default function Home() {
+  const research = projects.find((p) => p.slug === "redrvfl")!;
   return (
-    <>
-      <div className="intro-area">
-        <div className="container">
-          <section className="hero" aria-label="Introduction">
-            <div className="hero-text">
-              <p className="greeting">// Hello, I’m</p>
-              <h1>
-                Thanoj <span>Kumar</span>
-              </h1>
-              <p className="role">{profile.title}</p>
-              <p className="intro">
-                I build voice assistants and web applications. My research at SRM University-AP
-                focused on forecasting financial time series with neural networks
-              </p>
-              <div className="actions">
-                <a className="button primary" href="#projects">
-                  View projects <span aria-hidden="true">→</span>
-                </a>
-                <a className="button" href={profile.resume} download>
-                  Download résumé
-                </a>
-              </div>
-              <div className="links">
-                <a href={profile.github}>GitHub</a>
-                <a href={profile.linkedin}>LinkedIn</a>
-                <a href={"mailto:" + profile.email}>Email</a>
-              </div>
-            </div>
-            <Editor />
-          </section>
-          <div className="overview" aria-label="Profile overview">
-            <a href="#experience">
-              <small>Current role</small>
-              <b>{experience[0].company}</b>
-              <span>{experience[0].position}</span>
-            </a>
-            <a href="#education">
-              <small>Dual degrees</small>
-              <b>IIIT Ongole &amp; IIT Madras</b>
-              <span>Computer Science &amp; Data Science</span>
-            </a>
-            <Link href="/projects">
-              <small>Portfolio</small>
-              <b>{projects.length} projects</b>
-              <span>AI, research &amp; full stack</span>
-            </Link>
-            <a href="#achievements">
-              <small>Recognition</small>
-              <b>{recognition[0].event}</b>
-              <span>{recognition[0].result}</span>
-            </a>
-          </div>
+    <div className="container">
+      <section id="about" className="hero">
+        <div>
+          <h1>{profile.shortName}</h1>
+          <p>{profile.title}</p>
         </div>
-      </div>
-
-      <div className="container">
-        <section id="about" className="section">
-          <SectionTitle label="profile.ts" title="About me" />
-          <div className="about">
+        <a className="degrees" href="#education">
+          <span>
+            <strong>IIIT Ongole</strong> Computer Science
+          </span>
+          <span>
+            <strong>IIT Madras</strong> Data Science
+          </span>
+        </a>
+      </section>
+      <section id="research" className="research">
+        <p className="category">Research at SRM University-AP</p>
+        <h2>Forecasting financial time series with RedRVFL</h2>
+        <p>
+          I proposed a way to combine raw observations with features learned by an LSTM before
+          fitting a ridge regression model
+        </p>
+        <Link className="text-link" href={"/projects/" + research.slug}>
+          Read the research proposal
+        </Link>
+      </section>
+      <section id="projects" className="block">
+        <div className="heading">
+          <h2>Selected projects</h2>
+          <Link className="text-link" href="/projects">
+            All {projects.length} projects
+          </Link>
+        </div>
+        <div className="cards">
+          {featured.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      </section>
+      <section id="experience" className="block">
+        <h2>Experience</h2>
+        {experience.map((job) => (
+          <article key={job.company} className="line">
             <div>
-              <h3>From model experiments to working software</h3>
-              <p>
-                I’m {profile.name}, a computer science and data science student based in{" "}
-                {profile.location}. I like working on the details that make an application useful,
-                like remembering the rest of a voice order when a customer changes one item
-              </p>
-              <p>
-                At SRM University-AP, I studied how a forecasting model combines raw observations
-                with learned features. At Manuscripts, I work across React, Fastify and PostgreSQL
-                to build features for a school application
-              </p>
+              <h3>{job.company}</h3>
+              <small>{job.dates}</small>
             </div>
-            <div className="panel focus">
-              <p className="category">Current work</p>
-              <h3>{experience[0].position}</h3>
-              <p>
-                {experience[0].company} · {experience[0].dates}
-              </p>
-              <div className="tags">
-                {experience[0].tools.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-              <a className="text-link" href="#experience">
-                Explore experience →
-              </a>
+            <div>
+              <strong>{job.position}</strong>
+              <p>{job.description}</p>
             </div>
+          </article>
+        ))}
+      </section>
+      <section id="achievements" className="block">
+        <h2>Achievements</h2>
+        {recognition.map((r) => (
+          <div key={r.event} className="line">
+            <h3>{r.event}</h3>
+            <p>{r.result}</p>
           </div>
-        </section>
-
-        <section id="experience" className="section">
-          <SectionTitle label="experience.md" title="Experience & research" />
-          <Experience />
-        </section>
-
-        <section id="projects" className="section">
-          <SectionTitle label="projects.ts" title="Featured projects" />
-          <div className="cards">
-            {featured.map((item) => (
-              <ProjectCard project={item} key={item.slug} />
-            ))}
+        ))}
+      </section>
+      <section id="education" className="block">
+        <h2>Education</h2>
+        {education.map((e) => (
+          <div className="line" key={e.school}>
+            <h3>{e.school}</h3>
+            <p>{e.course}</p>
           </div>
-          <div className="center">
-            <Link className="button" href="/projects">
-              All projects <span aria-hidden="true">→</span>
-            </Link>
+        ))}
+        <h2 className="minor">Selected certificates</h2>
+        {courses.map(([org, title]) => (
+          <div className="line" key={title}>
+            <h3>{org}</h3>
+            <p>{title}</p>
           </div>
-        </section>
-
-        <section id="skills" className="section">
-          <SectionTitle label="skills.json" title="Skills & tools" />
-          <Skills />
-        </section>
-
-        <section id="education" className="section">
-          <SectionTitle label="education.md" title="Education" />
-          <div className="schools">
-            {education.map(({ school, course }) => (
-              <article className="panel" key={school}>
-                <p className="category">2023 – Present</p>
-                <h3>{school}</h3>
-                <p>{course}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="achievements" className="section">
-          <SectionTitle label="achievements.md" title="Achievements" />
-          <div className="awards">
-            {recognition.map(({ event, result }) => (
-              <article key={event} className="panel">
-                <p className="category">{event}</p>
-                <h3>{result}</h3>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="contact" className="section contact">
-          <SectionTitle label="contact.md" title="Get in touch" />
-          <p>I’m open to engineering roles, applied AI projects and research collaborations</p>
-          <div className="address">
-            <a className="email" href={"mailto:" + profile.email}>
-              {profile.email}
-            </a>
-            <CopyEmail />
-          </div>
-          <div className="links">
-            <a href={profile.github}>GitHub</a>
-            <a href={profile.linkedin}>LinkedIn</a>
-            <a href={profile.resume} download>
-              Download résumé
-            </a>
-          </div>
-        </section>
-      </div>
-    </>
+        ))}
+      </section>
+      <section id="skills" className="block">
+        <h2>Skills</h2>
+        <Skills />
+      </section>
+      <section id="contact" className="block">
+        <h2>Contact</h2>
+        <p>
+          I’m {profile.name}, based in {profile.location}. I’m open to engineering roles and
+          research collaborations
+        </p>
+        <div className="links">
+          <a href={"mailto:" + profile.email}>{profile.email}</a>
+          <CopyEmail />
+          <a href={profile.github}>GitHub</a>
+          <a href={profile.linkedin}>LinkedIn</a>
+          <a href={profile.resume} download>
+            Download résumé
+          </a>
+        </div>
+      </section>
+    </div>
   );
 }

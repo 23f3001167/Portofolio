@@ -49,34 +49,29 @@ test("portfolio pages have no trailing display dots", () => {
   }
 });
 
-test("profile files and main navigation link to existing sections", () => {
+test("research profile includes background and certificates without editor decoration", () => {
   const html = readPage("index").split("</main>")[0];
-  for (const filename of ["profile.ts", "skills.json", "projects.ts"]) {
-    assert.ok(html.includes(">" + filename + "</button>"), filename);
-  }
   for (const id of [
     "about",
-    "experience",
+    "research",
     "projects",
-    "skills",
+    "experience",
     "education",
     "achievements",
+    "skills",
     "contact",
   ]) {
-    assert.ok(html.includes('href="/#' + id + '"'), id);
     assert.ok(html.includes('id="' + id + '"'), id);
   }
-  assert.match(html, /aria-label="Search portfolio"/);
-  assert.match(html, /aria-label="Search skills"/);
+  assert.match(html, /Selected certificates/);
+  assert.match(html, /Python for Machine Learning/);
+  assert.doesNotMatch(
+    html,
+    /Interactive profile editor|skills\.json|profile\.ts|projects\.ts|UTF-8|openToWork|Recorded panel count|Student wallet/,
+  );
 });
-
-test("the three interactive previews are available in both project lists", () => {
-  for (const route of ["index", "projects"]) {
-    const html = readPage(route).split("</main>")[0];
-    assert.match(html, /aria-label="Recorded panel count"/);
-    assert.match(html, /aria-label="Classification model"/);
-    assert.match(html, /Student wallet/);
-    assert.match(html, /Simulation/);
-    assert.match(html, /Sample/);
-  }
+test("interactive demos are on their case studies", () => {
+  assert.match(readPage("projects/fieldsathi-ai"), /Recorded panel count/);
+  assert.match(readPage("projects/digipay"), /Simulation/);
+  assert.match(readPage("projects/apple-leaf-classifier"), /Classification model/);
 });

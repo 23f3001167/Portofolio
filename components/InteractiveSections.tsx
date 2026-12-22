@@ -1,41 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { experience, profile, skills } from "@/data/profile";
-
-export function Experience() {
-  const [selected, setSelected] = useState(0);
-  const job = experience[selected];
-  return (
-    <div className="history">
-      <div className="roles" role="group" aria-label="Employers">
-        {experience.map(({ company, dates }, i) => (
-          <button aria-pressed={selected === i} key={company} onClick={() => setSelected(i)}>
-            <strong>{company}</strong>
-            <small>{dates}</small>
-          </button>
-        ))}
-      </div>
-      <div className="job panel" aria-live="polite">
-        <p className="category">{job.company}</p>
-        <h3>{job.position}</h3>
-        <div className="date">{job.dates}</div>
-        <p>{job.description}</p>
-        <div className="tags">
-          {job.tools.map((tool) => (
-            <span key={tool}>{tool}</span>
-          ))}
-        </div>
-        {job.company === "SRM University-AP" && (
-          <Link className="text-link" href="/projects/redrvfl">
-            Read the research proposal
-          </Link>
-        )}
-      </div>
-    </div>
-  );
-}
+import { profile, skills } from "@/data/profile";
 
 export function Skills() {
   const [term, setTerm] = useState("");

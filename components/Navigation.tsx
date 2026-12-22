@@ -8,11 +8,12 @@ import { projects } from "@/data/projects";
 
 const sections = [
   "About",
-  "Experience",
+  "Research",
   "Projects",
-  "Skills",
-  "Education",
+  "Experience",
   "Achievements",
+  "Education",
+  "Skills",
   "Contact",
 ];
 const commands = [
@@ -34,7 +35,7 @@ export default function Navigation() {
   const path = usePathname();
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -64,7 +65,7 @@ export default function Navigation() {
   }
   function switchTheme() {
     const isLight = !light;
-    document.documentElement.classList.toggle("light", isLight);
+    document.documentElement.classList.toggle("dark", !isLight);
     setLight(isLight);
     try {
       localStorage.setItem("tk-theme", isLight ? "light" : "dark");
@@ -73,8 +74,8 @@ export default function Navigation() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("tk-theme") === "light";
-      document.documentElement.classList.toggle("light", saved);
+      const saved = localStorage.getItem("tk-theme") !== "dark";
+      document.documentElement.classList.toggle("dark", !saved);
       setLight(saved);
     } catch {}
     function keys(event: KeyboardEvent) {
@@ -127,30 +128,24 @@ export default function Navigation() {
         }}
       >
         <div className="container bar">
-          <Link
-            className="brand"
-            href="/"
-            aria-label="Thanoj Kumar home"
-            onClick={() => setOpen(false)}
-          >
-            <span aria-hidden="true">&gt;_</span> Thanoj Kumar
-          </Link>
           <nav id="navigation" className={open ? "open" : ""} aria-label="Main">
-            {sections.map((label) => {
-              const id = label.toLowerCase();
-              const here =
-                path === "/" ? active === id : path.startsWith("/projects") && id === "projects";
-              return (
-                <Link
-                  key={id}
-                  href={"/#" + id}
-                  onClick={() => setOpen(false)}
-                  aria-current={here ? "location" : undefined}
-                >
-                  {label}
-                </Link>
-              );
-            })}
+            {sections
+              .filter((label) => !["Education", "Skills"].includes(label))
+              .map((label) => {
+                const id = label.toLowerCase();
+                const here =
+                  path === "/" ? active === id : path.startsWith("/projects") && id === "projects";
+                return (
+                  <Link
+                    key={id}
+                    href={"/#" + id}
+                    onClick={() => setOpen(false)}
+                    aria-current={here ? "location" : undefined}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
             <button className="mobile-theme" onClick={switchTheme}>
               {light ? "Dark mode" : "Light mode"}
             </button>
@@ -162,7 +157,7 @@ export default function Navigation() {
               aria-label="Search portfolio"
               aria-keyshortcuts="Control+k Meta+k"
             >
-              Search <kbd>Ctrl K</kbd>
+              Search
             </button>
             <button className="theme" onClick={switchTheme}>
               {light ? "Dark" : "Light"}
