@@ -37,3 +37,14 @@ test("the previous animation and standalone files are gone", () => {
   }
   assert.doesNotMatch(readPage("index"), /<canvas|<svg|Drag to rotate/);
 });
+
+test("portfolio pages have no trailing display dots", () => {
+  const routes = ["index", "projects", "_not-found"];
+  for (const match of readPage("projects").matchAll(/href="\/(projects\/[a-z0-9-]+)"/g)) {
+    routes.push(match[1]);
+  }
+  for (const route of new Set(routes)) {
+    const html = readPage(route);
+    assert.doesNotMatch(html, /\.\s*<\/(?:a|span|h[1-6]|p|figcaption|li|strong)>/, route);
+  }
+});

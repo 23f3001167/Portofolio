@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | " + profile.shortName,
   },
   description:
-    "Projects and research by Malireddy Thanoj Kumar in applied AI, computer vision, financial forecasting and full-stack engineering.",
+    "Projects and research by Malireddy Thanoj Kumar in applied AI, computer vision, financial forecasting and full-stack engineering",
   authors: [{ name: profile.name }],
 };
 

@@ -9,14 +9,11 @@ export default function Home() {
       <section className="hero">
         <div>
           <p className="eyebrow">{profile.location}</p>
-          <h1>
-            {profile.shortName}
-            <span>.</span>
-          </h1>
+          <h1>{profile.shortName}</h1>
           <p className="role">{profile.title}</p>
           <p className="intro">
             I build voice assistants and web applications. At SRM University-AP, I studied how
-            neural networks forecast financial time series.
+            neural networks forecast financial time series
           </p>
           <div className="actions">
             <a className="button primary" href="#projects">
@@ -86,7 +83,7 @@ export default function Home() {
             I’m {profile.name}, a student and developer based in {profile.location}. I work across
             machine learning and web development. At SRM University-AP, I studied how forecasting
             models combine different kinds of information. At Manuscripts, I work on how an
-            assistant remembers a customer’s order when they change their mind.
+            assistant remembers a customer’s order when they change their mind
           </p>
           <h3>Education</h3>
           {education.map(({ school, course }) => (
@@ -117,7 +114,7 @@ export default function Home() {
         <h2>Get in touch</h2>
         <div className="contact">
           <p>
-            I’m open to software engineering roles, applied AI projects and research collaborations.
+            I’m open to software engineering roles, applied AI projects and research collaborations
           </p>
           <a className="email" href={"mailto:" + profile.email}>
             {profile.email}

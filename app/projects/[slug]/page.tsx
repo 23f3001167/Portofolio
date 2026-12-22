@@ -42,8 +42,8 @@ export default async function ProjectPage(props: Props) {
           <ProjectPreview kind={project.preview} />
           <figcaption>
             {project.preview === "accuracy"
-              ? "Accuracy on the exported test set."
-              : "Interface concept with illustrative data."}
+              ? "Accuracy on the exported test set"
+              : "Interface concept with illustrative data"}
           </figcaption>
         </figure>
       )}

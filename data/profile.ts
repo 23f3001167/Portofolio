@@ -16,28 +16,28 @@ export const experience = [
     position: "Forward Deployed Engineer Intern",
     dates: "Oct 2026 – Present",
     description:
-      "I build features for a school app using React, Fastify and PostgreSQL. I also work on a voice ordering assistant that keeps track of a customer’s order as they add, replace or remove items.",
+      "I build features for a school app using React, Fastify and PostgreSQL. I also work on a voice ordering assistant that keeps track of a customer’s order as they add, replace or remove items",
   },
   {
     company: "SRM University-AP",
     position: "Research Intern",
     dates: "Jun – Jul 2026",
     description:
-      "During the Summer Intern Fellowship, I studied financial forecasting with Dr. Prabhujit Mohapatra. I proposed an attention layer for combining raw observations with recurrent features in RedRVFL.",
+      "During the Summer Intern Fellowship, I studied financial forecasting with Dr. Prabhujit Mohapatra. I proposed an attention layer for combining raw observations with recurrent features in RedRVFL",
   },
   {
     company: "IVIS International",
     position: "Software Configuration & Testing Intern",
     dates: "Feb – Apr 2026",
     description:
-      "I configured software, ran manual test cases and documented the steps engineers needed to reproduce defects.",
+      "I configured software, ran manual test cases and documented the steps engineers needed to reproduce defects",
   },
   {
     company: "InternsElite",
     position: "Data Science & Business Analytics Trainee",
     dates: "Dec 2025 – Jan 2026",
     description:
-      "I cleaned datasets in Python, trained regression and classification models, and presented my findings in charts and reports.",
+      "I cleaned datasets in Python, trained regression and classification models, and presented my findings in charts and reports",
   },
 ];
 

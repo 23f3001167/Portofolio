@@ -56,7 +56,7 @@ export default function Navigation() {
           aria-label="Thanoj Kumar home"
           onClick={() => setOpen(false)}
         >
-          MTK<span>.</span>
+          MTK
         </Link>
         <button
           ref={menuButton}
