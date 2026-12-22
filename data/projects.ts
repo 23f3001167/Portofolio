@@ -5,6 +5,7 @@ export interface Project {
   summary: string;
   tools: string[];
   repo?: string;
+  featured?: boolean;
   preview?: "field" | "accuracy" | "wallet";
   sections: [string, string][];
 }
@@ -103,7 +104,54 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "vehicle-parking-app",
+    title: "Vehicle Parking App",
+    category: "Full-stack development",
+    summary:
+      "Drivers choose a parking lot, get the first available spot and pay based on how long they park",
+    tools: ["Python", "Flask", "SQLite", "Bootstrap"],
+    featured: true,
+    sections: [
+      [
+        "Assigning a spot",
+        "I built a reservation flow that lets drivers choose a lot without having to search for an empty space. When a driver confirms a booking, Flask looks up the first available spot in that lot and records the start time",
+      ],
+      [
+        "Calculating the fee",
+        "When the driver releases the spot, the app multiplies the elapsed time in hours by the lot’s hourly rate. It rounds the charge to two decimal places, saves it in the driver’s reservation history and makes the spot available again",
+      ],
+      [
+        "Managing capacity",
+        "Administrators set each lot’s capacity and rate. The app creates the individual spots and gives administrators a summary of occupancy, reservations and revenue",
+      ],
+    ],
+  },
+  {
+    slug: "hospital-management-app",
+    title: "Hospital Management App",
+    category: "Full-stack development",
+    summary:
+      "An appointment system that checks for scheduling conflicts and sends reminders and monthly reports",
+    tools: ["Vue.js", "Flask", "SQLite", "Celery", "Redis"],
+    featured: true,
+    sections: [
+      [
+        "Coordinating appointments",
+        "I built separate views for patients, doctors and administrators. Patients can browse departments, check a doctor’s availability and book a visit. Doctors can review appointments and record treatment details",
+      ],
+      [
+        "Checking both calendars",
+        "A doctor can be free while the patient already has an appointment elsewhere. Before accepting a new booking, the Flask API checks both schedules for an existing appointment at the requested date and time",
+      ],
+      [
+        "Running reports in the background",
+        "I used Celery and Redis to handle daily reminders, monthly reports and CSV exports of patient history. These tasks run separately from the requests that load the appointment calendar",
+      ],
+    ],
+  },
+  {
     slug: "graduate-robot",
+    featured: true,
     title: "Graduate Robot",
     category: "Voice AI",
     summary:
@@ -142,4 +190,4 @@ export const projects: Project[] = [
   },
 ];
 
-export const featured = projects.filter((project) => project.preview);
+export const featured = projects.filter((project) => project.preview || project.featured);

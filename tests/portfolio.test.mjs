@@ -21,7 +21,11 @@ test("all listed projects resolve to standalone, linked pages", () => {
   const paths = new Set(
     Array.from(listing.matchAll(/href="\/(projects\/[a-z0-9-]+)"/g), (m) => m[1]),
   );
-  assert.ok(paths.size >= 6);
+  assert.ok(paths.size >= 8);
+  for (const slug of ["vehicle-parking-app", "hospital-management-app"]) {
+    assert.ok(paths.has("projects/" + slug));
+    assert.ok(readPage("index").includes('href="/projects/' + slug + '"'));
+  }
   for (const path of paths) {
     const html = readPage(path);
     assert.match(html, /<h1[ >]/);
