@@ -2,7 +2,7 @@
 
 [Live site](https://thanoj-kumar.vercel.app) · [Project directory](https://thanoj-kumar.vercel.app/projects)
 
-The portfolio uses the Next.js App Router, React and TypeScript. Next.js pre-renders the homepage and each case study. The navigation and theme switch run in the browser. The site uses local fonts and needs no API keys, database or external font requests.
+The portfolio uses the Next.js App Router, React and TypeScript. Next.js pre-renders the homepage and each case study. Press Ctrl+K or ⌘K to search the site. Use the profile tabs to preview skills and projects. The experience selector, skill filters, previews and theme preference run in the browser. The site uses local fonts and needs no API keys, database or external font requests.
 
 ## Local development
 
@@ -35,9 +35,11 @@ The tests read the output from the most recent build. Rebuild after changing con
 | `app/projects/page.tsx` | All projects |
 | `app/projects/[slug]/page.tsx` | Individual case studies and static route generation |
 | `app/globals.css` | Colors, typography, light and dark themes, responsive layouts |
-| `components/Navigation.tsx` | Mobile menu and theme preference |
-| `components/ProjectCard.tsx` | Homepage project links |
-| `components/ProjectPreview.tsx` and `components/Preview.module.css` | Small interface concepts and the model comparison chart |
+| `components/Navigation.tsx` | Keyboard search, mobile menu, active section and theme preference |
+| `components/Editor.tsx` | Profile file explorer and code tabs |
+| `components/InteractiveSections.tsx` | Experience selector, skill search, filters and contact controls |
+| `components/ProjectCard.tsx` | Project cards on the homepage and project directory |
+| `components/ProjectPreview.tsx` and `components/Preview.module.css` | Field count check, model comparison and simulated campus wallet |
 | `app/robots.ts` and `app/sitemap.ts` | Search engine discovery |
 | `public/Thanoj-Kumar-Resume.pdf` | Public résumé download |
 | `tests/portfolio.test.mjs` | Build checks for navigation, project links and the résumé |
@@ -49,4 +51,4 @@ Add a project with a unique lowercase slug in `data/projects.ts`. A project with
 
 The Vercel project `thanoj-kumar` follows the GitHub production branch `main`. Use the Next.js preset and default output directory. The repository root contains the app. After pushing, confirm the production deployment points to the new commit.
 
-Only commit public information. Keep dependencies, environment files and build artifacts out of version control. DM Sans is licensed under the SIL Open Font License in `public/fonts/OFL.txt`. Newsreader is bundled through Fontsource.
+Only commit public information. Keep dependencies, environment files and build artifacts out of version control. DM Sans is licensed under the SIL Open Font License in `public/fonts/OFL.txt`. Space Grotesk and JetBrains Mono are bundled through Fontsource.

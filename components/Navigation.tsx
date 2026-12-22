@@ -3,86 +3,240 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
 
-const links = [
-  ["/projects", "Projects"],
-  ["/#experience", "Experience"],
-  ["/#about", "About"],
-  ["/#contact", "Contact"],
+const sections = [
+  "About",
+  "Experience",
+  "Projects",
+  "Skills",
+  "Education",
+  "Achievements",
+  "Contact",
+];
+const commands = [
+  { label: "Home", href: "/", kind: "Page" },
+  ...sections.map((label) => ({ label, href: "/#" + label.toLowerCase(), kind: "Section" })),
+  { label: "All projects", href: "/projects", kind: "Page" },
+  ...projects.map((item) => ({
+    label: item.title,
+    href: "/projects/" + item.slug,
+    kind: "Project",
+  })),
+  { label: "Download résumé", href: profile.resume, kind: "PDF" },
+  { label: "GitHub", href: profile.github, kind: "Profile" },
+  { label: "LinkedIn", href: profile.linkedin, kind: "Profile" },
+  { label: "Email Thanoj", href: "mailto:" + profile.email, kind: "Contact" },
 ];
 
 export default function Navigation() {
   const path = usePathname();
+  const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
+  const [light, setLight] = useState(false);
+  const [query, setQuery] = useState("");
+  const [index, setIndex] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const search = useRef<HTMLInputElement>(null);
+  const menu = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const matches = commands.filter(({ label, kind }) =>
+    (label + " " + kind)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .includes(
+        query
+          .trim()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, ""),
+      ),
+  );
+
+  function palette() {
+    setQuery("");
+    setIndex(0);
+    setOpen(false);
+    dialog.current?.showModal();
+    search.current?.focus();
+  }
+  function switchTheme() {
+    const isLight = !light;
+    document.documentElement.classList.toggle("light", isLight);
+    setLight(isLight);
+    try {
+      localStorage.setItem("tk-theme", isLight ? "light" : "dark");
+    } catch {}
+  }
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("tk-theme") === "dark";
-      document.documentElement.classList.toggle("dark", saved);
-      setDark(saved);
-    } catch {
-      // Local storage is optional.
+      const saved = localStorage.getItem("tk-theme") === "light";
+      document.documentElement.classList.toggle("light", saved);
+      setLight(saved);
+    } catch {}
+    function keys(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (dialog.current?.open) dialog.current.close();
+        else palette();
+      }
     }
+    function outside(event: Event) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener("keydown", keys);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("keydown", keys);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
   }, []);
 
-  function switchTheme() {
-    document.documentElement.classList.toggle("dark", !dark);
-    setDark(!dark);
-    try {
-      localStorage.setItem("tk-theme", dark ? "light" : "dark");
-    } catch {
-      // Keep the active theme for this page even in private browsing.
+  useEffect(() => {
+    if (path !== "/") return;
+    const nodes = sections.map((label) => document.getElementById(label.toLowerCase()));
+    function scroll() {
+      const current = nodes
+        .filter((node) => node && node.getBoundingClientRect().top <= 125)
+        .at(-1);
+      setActive(
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
+          ? "contact"
+          : (current?.id ?? ""),
+      );
     }
-  }
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
+  }, [path]);
 
   return (
-    <header
-      onKeyDown={(event) => {
-        if (open && event.key === "Escape") {
-          setOpen(false);
-          menuButton.current?.focus();
-        }
-      }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-      }}
-    >
-      <div className="container bar">
-        <Link
-          href="/"
-          className="wordmark"
-          aria-label="Thanoj Kumar home"
-          onClick={() => setOpen(false)}
-        >
-          MTK
-        </Link>
-        <button
-          ref={menuButton}
-          className="menu"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls="navigation"
-        >
-          {open ? "Close" : "Menu"}
-        </button>
-        <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
-          {links.map(([href, label]) => (
-            <Link
-              href={href}
-              key={href}
-              onClick={() => setOpen(false)}
-              aria-current={path === href ? "page" : undefined}
+    <>
+      <header
+        ref={header}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && open) {
+            setOpen(false);
+            menu.current?.focus();
+          }
+        }}
+      >
+        <div className="container bar">
+          <Link
+            className="brand"
+            href="/"
+            aria-label="Thanoj Kumar home"
+            onClick={() => setOpen(false)}
+          >
+            <span aria-hidden="true">&gt;_</span> Thanoj Kumar
+          </Link>
+          <nav id="navigation" className={open ? "open" : ""} aria-label="Main">
+            {sections.map((label) => {
+              const id = label.toLowerCase();
+              const here =
+                path === "/" ? active === id : path.startsWith("/projects") && id === "projects";
+              return (
+                <Link
+                  key={id}
+                  href={"/#" + id}
+                  onClick={() => setOpen(false)}
+                  aria-current={here ? "location" : undefined}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+            <button className="mobile-theme" onClick={switchTheme}>
+              {light ? "Dark mode" : "Light mode"}
+            </button>
+          </nav>
+          <div className="tools">
+            <button
+              className="command"
+              onClick={palette}
+              aria-label="Search portfolio"
+              aria-keyshortcuts="Control+k Meta+k"
             >
-              {label}
-            </Link>
-          ))}
-          <button type="button" className="theme" onClick={switchTheme}>
-            {dark ? "Light mode" : "Dark mode"}
-          </button>
-        </nav>
-      </div>
-    </header>
+              Search <kbd>Ctrl K</kbd>
+            </button>
+            <button className="theme" onClick={switchTheme}>
+              {light ? "Dark" : "Light"}
+            </button>
+            <a className="nav-resume" href={profile.resume} download>
+              Résumé
+            </a>
+            <button
+              className="menu"
+              ref={menu}
+              aria-expanded={open}
+              aria-controls="navigation"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
+        </div>
+      </header>
+      <dialog
+        className="palette"
+        ref={dialog}
+        aria-label="Quick navigation"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div>
+          <div className="searchline">
+            <input
+              ref={search}
+              value={query}
+              aria-label="Find a section or project"
+              placeholder="Find a section or project"
+              autoComplete="off"
+              onChange={(e) => {
+                setIndex(0);
+                setQuery(e.target.value);
+              }}
+              onKeyDown={(e) => {
+                if (!matches.length) return;
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  dialog.current?.querySelectorAll("a")[index]?.click();
+                }
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                  e.preventDefault();
+                  const next =
+                    (index + (e.key === "ArrowUp" ? -1 : 1) + matches.length) % matches.length;
+                  setIndex(next);
+                  dialog.current?.querySelectorAll("a")[next]?.scrollIntoView({ block: "nearest" });
+                }
+              }}
+            />
+            <button onClick={() => dialog.current?.close()}>Esc</button>
+          </div>
+          <div className="matches">
+            {matches.length === 0 && <p role="status">No matches. Try “projects” or “skills”</p>}
+            {matches.map(({ label, href, kind }, i) => (
+              <a
+                key={href}
+                href={href}
+                download={kind === "PDF" || undefined}
+                className={index === i ? "chosen" : ""}
+                onFocus={() => setIndex(i)}
+                onClick={() => dialog.current?.close()}
+              >
+                {label}
+                <small>{kind}</small>
+              </a>
+            ))}
+          </div>
+        </div>
+      </dialog>
+    </>
   );
 }

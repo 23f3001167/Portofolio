@@ -15,6 +15,7 @@ export const experience = [
     company: "Manuscripts",
     position: "Forward Deployed Engineer Intern",
     dates: "Oct 2026 – Present",
+    tools: ["React", "Fastify", "PostgreSQL", "Voice AI"],
     description:
       "I build features for a school app using React, Fastify and PostgreSQL. I also work on a voice ordering assistant that keeps track of a customer’s order as they add, replace or remove items",
   },
@@ -22,6 +23,7 @@ export const experience = [
     company: "SRM University-AP",
     position: "Research Intern",
     dates: "Jun – Jul 2026",
+    tools: ["Python", "LSTM", "RedRVFL", "Ridge regression"],
     description:
       "During the Summer Intern Fellowship, I studied financial forecasting with Dr. Prabhujit Mohapatra. I proposed an attention layer for combining raw observations with recurrent features in RedRVFL",
   },
@@ -29,6 +31,7 @@ export const experience = [
     company: "IVIS International",
     position: "Software Configuration & Testing Intern",
     dates: "Feb – Apr 2026",
+    tools: ["Manual testing", "Configuration", "Defect reporting"],
     description:
       "I configured software, ran manual test cases and documented the steps engineers needed to reproduce defects",
   },
@@ -36,6 +39,7 @@ export const experience = [
     company: "InternsElite",
     position: "Data Science & Business Analytics Trainee",
     dates: "Dec 2025 – Jan 2026",
+    tools: ["Python", "pandas", "scikit-learn", "Data visualization"],
     description:
       "I cleaned datasets in Python, trained regression and classification models, and presented my findings in charts and reports",
   },
@@ -47,13 +51,16 @@ export const education = [
 ];
 
 export const recognition = [
-  "National semi-finalist at Flipkart GRiD 8.0",
-  "Runner-up in the Data Science Track at Ideathon 3.0",
-  "Qualified for Round 2 of Mumbai Hacks",
+  { event: "Flipkart GRiD 8.0", result: "National semi-finalist" },
+  { event: "Ideathon 3.0", result: "Data Science runner-up" },
+  { event: "Mumbai Hacks", result: "Qualified for Round 2" },
 ];
 
 export const skills = [
-  ["Applied AI", "Python, TensorFlow, scikit-learn, pandas, NumPy"],
-  ["Web development", "TypeScript, React, Node.js, FastAPI, Flask"],
-  ["Data & infrastructure", "SQL, PostgreSQL, Redis, Docker, Git"],
+  ["Languages", "Python, TypeScript, JavaScript, SQL, Java"],
+  ["AI & ML", "TensorFlow, Keras, scikit-learn, MobileNetV2, LSTM, Grad-CAM"],
+  ["Web", "React, Next.js, Vue.js, Node.js, FastAPI, Flask, Fastify"],
+  ["Data", "PostgreSQL, SQLite, Redis, SQLAlchemy, pandas, NumPy"],
+  ["NLP", "BM25, Transformers, FAISS, Intent classification, Voice assistants"],
+  ["Tools", "Git, GitHub, Docker, Jupyter, VS Code, Celery"],
 ];

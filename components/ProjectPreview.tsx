@@ -1,87 +1,115 @@
+"use client";
+
+import { useState } from "react";
 import type { Project } from "@/data/projects";
 import styles from "./Preview.module.css";
 
 function FieldReview() {
+  const [panels, setPanels] = useState(10);
+  const match = panels === 12;
   return (
-    <div className={styles.field}>
-      <div className={styles.report}>
-        <div className={styles.row}>
-          <strong>FieldSathi AI</strong>
-          <small>Survey 024</small>
-        </div>
-        <h4>Site inspection</h4>
-        <div className={styles.row}>
-          Work order <span>12 panels</span>
-        </div>
-        <div className={styles.row}>
-          Voice note <span>10 panels</span>
-        </div>
-        <div className={styles.flag}>Count mismatch · Review required</div>
+    <>
+      <div className={styles.row}>
+        <b>Solar survey</b>
+        <small>Sample</small>
       </div>
-    </div>
+      <p>Work order requires 12 panels</p>
+      <label className={styles.row}>
+        Recorded: {panels}
+        <input
+          type="range"
+          min="8"
+          max="16"
+          value={panels}
+          onChange={(e) => setPanels(Number(e.target.value))}
+          aria-label="Recorded panel count"
+        />
+      </label>
+      <output className={match ? styles.ok : styles.notice}>
+        {match
+          ? "Counts match"
+          : Math.abs(12 - panels) +
+            " " +
+            (panels === 11 || panels === 13 ? "panel" : "panels") +
+            (panels > 12 ? " over" : " short") +
+            " · Review"}
+      </output>
+    </>
   );
 }
 
+const scores = [
+  { label: "Custom CNN", score: 50.77 },
+  { label: "Frozen MobileNetV2", score: 88.85 },
+  { label: "Fine-tuned MobileNetV2", score: 93.46 },
+];
 function AccuracyChart() {
-  const results = [
-    ["Custom CNN", 50.77],
-    ["Frozen", 88.85],
-    ["Fine-tuned", 93.46],
-  ] as const;
-
+  const [selected, setSelected] = useState(2);
   return (
-    <div className={styles.accuracy}>
-      <div className={styles.chart}>
-        <div className={styles.row}>
-          <strong>Test accuracy</strong>
-          <small>260 images</small>
-        </div>
-        {results.map(([model, accuracy]) => (
-          <div className={styles.metric} key={model}>
-            <div className={styles.row}>
-              {model}
-              <b>{accuracy}%</b>
-            </div>
-            <div className={styles.track}>
-              <div style={{ width: accuracy + "%" }} />
-            </div>
-          </div>
-        ))}
+    <>
+      <div className={styles.row}>
+        <b>Test accuracy</b>
+        <small>260 images</small>
       </div>
-    </div>
+      <select
+        aria-label="Classification model"
+        value={selected}
+        onChange={(e) => setSelected(Number(e.target.value))}
+      >
+        {scores.map((s, i) => (
+          <option key={s.label} value={i}>
+            {s.label}
+          </option>
+        ))}
+      </select>
+      <div className={styles.track}>
+        <div style={{ width: scores[selected].score + "%" }} />
+      </div>
+      <output className={styles.ok}>{scores[selected].score}% accuracy</output>
+    </>
   );
 }
 
 function CampusWallet() {
+  const [spent, setSpent] = useState(0);
+  const balance = 1250 - spent;
   return (
-    <div className={styles.wallet}>
-      <div className={styles.screen}>
-        <div className={styles.row}>
-          <strong>DigiPay</strong>
-          <small>Student wallet</small>
-        </div>
-        <div className={styles.balance}>
-          Available balance<b>₹1,250.00</b>
-        </div>
-        <strong>Recent activity</strong>
-        <div className={styles.row}>
-          Campus café<span>− ₹45</span>
-        </div>
-        <div className={styles.row}>
-          Bookstore<span>− ₹120</span>
-        </div>
+    <>
+      <div className={styles.row}>
+        <b>Student wallet</b>
+        <small>Simulation</small>
       </div>
-    </div>
+      <output className={styles.amount}>₹{balance.toLocaleString("en-IN")}</output>
+      <div className={styles.buy}>
+        <button disabled={balance < 45} onClick={() => setSpent((s) => s + 45)}>
+          Café ₹45
+        </button>
+        <button disabled={balance < 120} onClick={() => setSpent((s) => s + 120)}>
+          Book ₹120
+        </button>
+        <button onClick={() => setSpent(0)} disabled={spent === 0}>
+          Reset
+        </button>
+      </div>
+      <small>
+        {balance < 45
+          ? "Insufficient balance · Reset to try again"
+          : "Total spent ₹" + spent.toLocaleString("en-IN")}
+      </small>
+    </>
   );
 }
 
-// These visual summaries are illustrative. The classifier uses the exported test metrics.
 export default function ProjectPreview({ kind }: { kind: NonNullable<Project["preview"]> }) {
   return (
-    <div aria-hidden="true" className={styles.preview}>
-      {kind === "field" && <FieldReview />}
-      {kind === "accuracy" && <AccuracyChart />}
-      {kind === "wallet" && <CampusWallet />}
+    <div className={styles.preview}>
+      {kind === "field" ? (
+        <FieldReview />
+      ) : kind === "accuracy" ? (
+        <AccuracyChart />
+      ) : (
+        <CampusWallet />
+      )}
     </div>
   );
 }

@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Navigation from "@/components/Navigation";
 import { profile } from "@/data/profile";
-import "@fontsource/newsreader/latin-500.css";
+import "@fontsource/space-grotesk/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

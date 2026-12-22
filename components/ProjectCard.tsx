@@ -1,15 +1,33 @@
 import Link from "next/link";
+import { profile } from "@/data/profile";
 import type { Project } from "@/data/projects";
 import ProjectPreview from "./ProjectPreview";
 
 export default function ProjectCard({ project }: { project: Project }) {
+  const href = "/projects/" + project.slug;
   return (
-    <Link className="project-card" href={"/projects/" + project.slug}>
-      {project.preview && <ProjectPreview kind={project.preview} />}
-      <div className="category">{project.category}</div>
-      <h3>{project.title}</h3>
+    <article className="project-card panel">
+      <p className="category">{project.category}</p>
+      <h3>
+        <Link href={href}>{project.title}</Link>
+      </h3>
       <p>{project.summary}</p>
-      <span className="text-link">View project</span>
-    </Link>
+      {project.preview && <ProjectPreview kind={project.preview} />}
+      <div className="tags">
+        {project.tools.map((t) => (
+          <span key={t}>{t}</span>
+        ))}
+      </div>
+      <div className="project-links">
+        {project.repo && (
+          <a href={profile.github + "/" + project.repo} aria-label={project.title + " on GitHub"}>
+            GitHub
+          </a>
+        )}
+        <Link href={href} aria-label={"View " + project.title + " details"}>
+          View details →
+        </Link>
+      </div>
+    </article>
   );
 }

@@ -48,3 +48,35 @@ test("portfolio pages have no trailing display dots", () => {
     assert.doesNotMatch(html, /\.\s*<\/(?:a|span|h[1-6]|p|figcaption|li|strong)>/, route);
   }
 });
+
+test("profile files and main navigation link to existing sections", () => {
+  const html = readPage("index").split("</main>")[0];
+  for (const filename of ["profile.ts", "skills.json", "projects.ts"]) {
+    assert.ok(html.includes(">" + filename + "</button>"), filename);
+  }
+  for (const id of [
+    "about",
+    "experience",
+    "projects",
+    "skills",
+    "education",
+    "achievements",
+    "contact",
+  ]) {
+    assert.ok(html.includes('href="/#' + id + '"'), id);
+    assert.ok(html.includes('id="' + id + '"'), id);
+  }
+  assert.match(html, /aria-label="Search portfolio"/);
+  assert.match(html, /aria-label="Search skills"/);
+});
+
+test("the three interactive previews are available in both project lists", () => {
+  for (const route of ["index", "projects"]) {
+    const html = readPage(route).split("</main>")[0];
+    assert.match(html, /aria-label="Recorded panel count"/);
+    assert.match(html, /aria-label="Classification model"/);
+    assert.match(html, /Student wallet/);
+    assert.match(html, /Simulation/);
+    assert.match(html, /Sample/);
+  }
+});
