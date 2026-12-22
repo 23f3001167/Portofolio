@@ -1,3 +1,4 @@
+import AppDemo from "@/components/AppDemo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { profile } from "@/data/profile";
@@ -37,6 +38,11 @@ export default async function ProjectPage(props: Props) {
       <h1>{project.title}</h1>
       <p className="summary">{project.summary}</p>
       <p className="stack">{project.tools.join(" · ")}</p>
+      {project.demo && (
+        <div className="case-demo">
+          <AppDemo kind={project.demo} />
+        </div>
+      )}
       {project.preview && (
         <figure>
           <ProjectPreview kind={project.preview} />

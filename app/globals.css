@@ -253,7 +253,7 @@ footer,
 }
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 .project-card {
@@ -560,5 +560,94 @@ dialog::backdrop {
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
+  }
+}
+.intro-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-wrap: wrap;
+}
+.intro-links a:first-child {
+  background: var(--accent);
+  padding: 10px 17px;
+  border-radius: 8px;
+  color: var(--surface);
+}
+.research {
+  padding: 36px 0;
+}
+#projects {
+  padding-top: 38px;
+}
+.project-card {
+  box-shadow: 0 4px 16px #12363306;
+  transition: border-color 0.2s;
+}
+.project-card:hover,
+.project-card:focus-within {
+  border-color: var(--line);
+}
+.project-card .tags {
+  padding-top: 3px;
+  gap: 6px;
+}
+.project-card .tags span {
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13px;
+  padding: 3px 9px;
+}
+.project-card:has(.app-preview) h3 {
+  font-size: 1.6rem;
+}
+.app-preview {
+  margin: -13px -13px 8px;
+}
+.case-demo {
+  margin: 34px 0;
+  max-width: 640px;
+}
+.honors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.honors .line {
+  display: block;
+  border: none;
+  padding: 18px 0 0;
+  border-top: 2px solid var(--accent);
+}
+.honors h3 {
+  margin-bottom: 8px;
+}
+.honors p {
+  font-size: 16px;
+}
+@media (max-width: 850px) {
+  .honors {
+    grid-template-columns: 1fr;
+  }
+  .intro-links {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .app-preview {
+    margin: -14px -14px 5px;
+  }
+  .intro-links a:first-child {
+    padding: 9px 12px;
+  }
+}
+@media (max-width: 380px) {
+  .intro-links {
+    font-size: 13px;
+    gap: 10px;
   }
 }

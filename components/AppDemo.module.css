@@ -1,0 +1,111 @@
+.demo {
+  --tone: #104e4d;
+  --highlight: #a8edcf;
+  display: grid;
+  gap: 17px;
+  color: #fff;
+  background: linear-gradient(118deg, var(--tone), #0e3235);
+  border-radius: 13px;
+  padding: 21px 23px;
+  container-type: inline-size;
+}
+.clinic {
+  --tone: #334f79;
+  --highlight: #c7dcff;
+  background: linear-gradient(118deg, var(--tone), #1e314e);
+}
+.top,
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.top strong {
+  font-size: 17px;
+  letter-spacing: -0.015em;
+}
+.demo small {
+  font-size: 12px;
+  color: inherit;
+}
+.top small {
+  color: #ffffffce;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.grid > * {
+  display: grid;
+  justify-items: center;
+  padding: 11px 0;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+.free {
+  color: var(--highlight);
+  background: #ffffff09;
+  border-color: color-mix(in srgb, var(--highlight) 60%, transparent);
+}
+.taken {
+  background: #ffffff15;
+  color: #ffffffbd;
+}
+.selected,
+.grid button:enabled:hover {
+  background: var(--highlight);
+  color: #14262f;
+}
+.demo button:hover {
+  text-decoration: none;
+}
+.demo button:disabled {
+  cursor: default;
+}
+.demo button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.bottom {
+  font-size: 14px;
+}
+.bottom button {
+  background: var(--highlight);
+  color: #112b30;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 7px;
+  padding: 9px 14px;
+}
+.bottom button:disabled {
+  opacity: 0.65;
+}
+.bottom button:enabled:hover {
+  background: white;
+}
+@container (max-width:410px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid > * {
+    padding: 7px 0;
+  }
+}
+@container (max-width:305px) {
+  .bottom {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .top strong {
+    font-size: 15px;
+  }
+  .top small {
+    font-size: 11px;
+  }
+}

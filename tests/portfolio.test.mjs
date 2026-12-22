@@ -88,3 +88,15 @@ test("both documents are available in navigation and contact", () => {
     assert.equal(readFileSync(join("public", path)).toString("ascii", 0, 5), "%PDF-");
   }
 });
+
+test("parking and appointment controls are marked as demonstrations", () => {
+  for (const [slug, action] of [
+    ["vehicle-parking-app", "Reserve a spot"],
+    ["hospital-management-app", "Book visit"],
+  ]) {
+    for (const route of ["index", "projects", "projects/" + slug]) {
+      const html = readPage(route).split("</main>")[0];
+      assert.ok(html.includes("Sample demo") && html.includes(action));
+    }
+  }
+});

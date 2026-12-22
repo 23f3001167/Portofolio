@@ -12,6 +12,11 @@ export default function Home() {
         <div>
           <h1>{profile.shortName}</h1>
           <p>{profile.title}</p>
+          <div className="intro-links">
+            <a href="#projects">View projects</a>
+            <a href={profile.github}>GitHub</a>
+            <a href={profile.linkedin}>LinkedIn</a>
+          </div>
         </div>
         <a className="degrees" href="#education">
           <span>
@@ -26,8 +31,8 @@ export default function Home() {
         <p className="category">Research at SRM University-AP</p>
         <h2>Forecasting financial time series with RedRVFL</h2>
         <p>
-          I proposed a way to combine raw observations with features learned by an LSTM before
-          fitting a ridge regression model
+          I proposed using attention to combine raw inputs with LSTM features before ridge
+          regression
         </p>
         <Link className="text-link" href={"/projects/" + research.slug}>
           Read the research proposal
@@ -63,12 +68,14 @@ export default function Home() {
       </section>
       <section id="achievements" className="block">
         <h2>Achievements</h2>
-        {recognition.map((r) => (
-          <div key={r.event} className="line">
-            <h3>{r.event}</h3>
-            <p>{r.result}</p>
-          </div>
-        ))}
+        <div className="honors">
+          {recognition.map((r) => (
+            <div key={r.event} className="line">
+              <h3>{r.event}</h3>
+              <p>{r.result}</p>
+            </div>
+          ))}
+        </div>
       </section>
       <section id="education" className="block">
         <h2>Education</h2>

@@ -38,6 +38,7 @@ The tests read the output from the most recent build. Rebuild after changing con
 | `components/Navigation.tsx` | Keyboard search, mobile menu, active section and theme preference |
 | `components/InteractiveSections.tsx` | Skill search, filters and contact controls |
 | `components/ProjectCard.tsx` | Project cards on the homepage and project directory |
+| `components/AppDemo.tsx` and `components/AppDemo.module.css` | Local parking and appointment simulations with sample data |
 | `components/ProjectPreview.tsx` and `components/Preview.module.css` | Field count check, model comparison and simulated campus wallet |
 | `app/robots.ts` and `app/sitemap.ts` | Search engine discovery |
 | `public/Thanoj-Kumar-Resume.pdf` | Public résumé download |

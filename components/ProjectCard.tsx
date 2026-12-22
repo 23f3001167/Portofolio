@@ -1,3 +1,4 @@
+import AppDemo from "./AppDemo";
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import type { Project } from "@/data/projects";
@@ -6,7 +7,13 @@ export default function ProjectCard({ project }: { project: Project }) {
   const href = "/projects/" + project.slug;
   return (
     <article className="project-card panel">
-      <p className="category">{project.category}</p>
+      {project.demo ? (
+        <div className="app-preview">
+          <AppDemo kind={project.demo} />
+        </div>
+      ) : (
+        <p className="category">{project.category}</p>
+      )}
       <h3>
         <Link href={href}>{project.title}</Link>
       </h3>
@@ -24,7 +31,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           </a>
         )}
         <Link href={href} aria-label={"View " + project.title + " details"}>
-          View project
+          Read case study
         </Link>
       </div>
     </article>
