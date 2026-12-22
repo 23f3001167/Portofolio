@@ -100,3 +100,34 @@ test("parking and appointment controls are marked as demonstrations", () => {
     }
   }
 });
+
+test("portfolio navigation and search reach the entire profile", () => {
+  const html = readPage("index");
+  for (const id of [
+    "about",
+    "research",
+    "projects",
+    "experience",
+    "achievements",
+    "education",
+    "skills",
+    "contact",
+    "manuscripts",
+    "flipkart",
+    "iit-madras",
+    "course-0",
+  ]) {
+    assert.ok(html.includes('href="/#' + id + '"'), id);
+    assert.ok(html.includes('id="' + id + '"'), id);
+  }
+  assert.match(html, /Explore the proposed model/);
+  assert.match(html, /Open email draft/);
+});
+
+test("homepage exposes a profile and a share preview", () => {
+  const html = readPage("index");
+  assert.match(html, /property="og:image"/);
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1]);
+  assert.equal(data.mainEntity["@type"], "Person");
+  assert.equal(data.mainEntity.name, "Malireddy Thanoj Kumar");
+});

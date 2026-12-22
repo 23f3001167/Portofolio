@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { profile } from "@/data/profile";
+import { profile, education, experience, recognition, courses, skills } from "@/data/profile";
 import { projects } from "@/data/projects";
 
 const sections = [
@@ -16,7 +16,7 @@ const sections = [
   "Skills",
   "Contact",
 ];
-const commands = [
+const commands: { label: string; href: string; kind: string; keywords?: string }[] = [
   { label: "Home", href: "/", kind: "Page" },
   ...sections.map((label) => ({ label, href: "/#" + label.toLowerCase(), kind: "Section" })),
   { label: "All projects", href: "/projects", kind: "Page" },
@@ -24,6 +24,37 @@ const commands = [
     label: item.title,
     href: "/projects/" + item.slug,
     kind: "Project",
+    keywords: [item.category, item.summary, ...item.tools].join(" "),
+  })),
+  ...experience.map((job) => ({
+    label: job.company,
+    href: "/#" + job.id,
+    kind: "Experience",
+    keywords: [job.position, job.description, ...job.tools].join(" "),
+  })),
+  ...recognition.map((r) => ({
+    label: r.event,
+    href: "/#" + r.id,
+    kind: "Achievement",
+    keywords: r.result + " " + r.detail,
+  })),
+  ...education.map((e) => ({
+    label: e.school,
+    href: "/#" + e.id,
+    kind: "Education",
+    keywords: e.course,
+  })),
+  ...courses.map(([org, title], i) => ({
+    label: title,
+    href: "/#course-" + i,
+    kind: "Certificate",
+    keywords: org,
+  })),
+  ...skills.map(([group, items]) => ({
+    label: group,
+    href: "/#skills-" + encodeURIComponent(group),
+    kind: "Skills",
+    keywords: items,
   })),
   { label: "Download résumé", href: profile.resume, kind: "PDF" },
   { label: "Download CV", href: profile.cv, kind: "PDF" },
@@ -31,6 +62,13 @@ const commands = [
   { label: "LinkedIn", href: profile.linkedin, kind: "Profile" },
   { label: "Email Thanoj", href: "mailto:" + profile.email, kind: "Contact" },
 ];
+
+function normalize(text: string) {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
 
 export default function Navigation() {
   const path = usePathname();
@@ -43,19 +81,20 @@ export default function Navigation() {
   const search = useRef<HTMLInputElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
-  const matches = commands.filter(({ label, kind }) =>
-    (label + " " + kind)
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .includes(
-        query
-          .trim()
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, ""),
-      ),
-  );
+  const phrase = normalize(query.trim());
+  const matches = commands
+    .filter((item) =>
+      phrase
+        .split(/\s+/)
+        .every((word) =>
+          normalize([item.label, item.kind, item.keywords].join(" ")).includes(word),
+        ),
+    )
+    .sort(
+      (a, b) =>
+        Number(normalize(b.label).startsWith(phrase)) -
+        Number(normalize(a.label).startsWith(phrase)),
+    );
 
   function palette() {
     setQuery("");
@@ -130,23 +169,21 @@ export default function Navigation() {
       >
         <div className="container bar">
           <nav id="navigation" className={open ? "open" : ""} aria-label="Main">
-            {sections
-              .filter((label) => !["Education", "Skills"].includes(label))
-              .map((label) => {
-                const id = label.toLowerCase();
-                const here =
-                  path === "/" ? active === id : path.startsWith("/projects") && id === "projects";
-                return (
-                  <Link
-                    key={id}
-                    href={"/#" + id}
-                    onClick={() => setOpen(false)}
-                    aria-current={here ? "location" : undefined}
-                  >
-                    {label}
-                  </Link>
-                );
-              })}
+            {sections.map((label) => {
+              const id = label.toLowerCase();
+              const here =
+                path === "/" ? active === id : path.startsWith("/projects") && id === "projects";
+              return (
+                <Link
+                  key={id}
+                  href={"/#" + id}
+                  onClick={() => setOpen(false)}
+                  aria-current={here ? "location" : undefined}
+                >
+                  {label}
+                </Link>
+              );
+            })}
             <button className="mobile-theme" onClick={switchTheme}>
               {light ? "Dark mode" : "Light mode"}
             </button>
@@ -158,7 +195,7 @@ export default function Navigation() {
               aria-label="Search portfolio"
               aria-keyshortcuts="Control+k Meta+k"
             >
-              Search
+              Search <kbd>Ctrl K</kbd>
             </button>
             <button className="theme" onClick={switchTheme}>
               {light ? "Dark" : "Light"}
@@ -195,7 +232,7 @@ export default function Navigation() {
               ref={search}
               value={query}
               aria-label="Find a section or project"
-              placeholder="Find a section or project"
+              placeholder="Search roles, projects, skills and certificates"
               autoComplete="off"
               onChange={(e) => {
                 setIndex(0);
@@ -222,7 +259,7 @@ export default function Navigation() {
             {matches.length === 0 && <p role="status">No matches. Try “projects” or “skills”</p>}
             {matches.map(({ label, href, kind }, i) => (
               <a
-                key={href}
+                key={kind + label}
                 href={href}
                 download={kind === "PDF" || undefined}
                 className={index === i ? "chosen" : ""}

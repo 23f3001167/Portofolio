@@ -13,6 +13,7 @@ export const profile = {
 
 export const experience = [
   {
+    id: "manuscripts",
     company: "Manuscripts",
     position: "Forward Deployed Engineer Intern",
     dates: "Oct 2026 – Present",
@@ -21,6 +22,7 @@ export const experience = [
       "I build features for a school app using React, Fastify and PostgreSQL. I also work on a voice ordering assistant that keeps track of a customer’s order as they add, replace or remove items",
   },
   {
+    id: "srm",
     company: "SRM University-AP",
     position: "Research Intern",
     dates: "Jun – Jul 2026",
@@ -29,6 +31,7 @@ export const experience = [
       "During the Summer Intern Fellowship, I studied financial forecasting with Dr. Prabhujit Mohapatra. I proposed an attention layer for combining raw observations with recurrent features in RedRVFL",
   },
   {
+    id: "ivis",
     company: "IVIS International",
     position: "Software Configuration & Testing Intern",
     dates: "Feb – Apr 2026",
@@ -37,6 +40,7 @@ export const experience = [
       "I configured software, ran manual test cases and documented the steps engineers needed to reproduce defects",
   },
   {
+    id: "internselite",
     company: "InternsElite",
     position: "Data Science & Business Analytics Trainee",
     dates: "Dec 2025 – Feb 2026",
@@ -47,14 +51,39 @@ export const experience = [
 ];
 
 export const education = [
-  { school: "RGUKT – IIIT Ongole", course: "B.Tech in Computer Science and Engineering" },
-  { school: "IIT Madras", course: "BS in Data Science and Applications" },
+  {
+    id: "iiit-ongole",
+    field: "Computer Science",
+    school: "RGUKT – IIIT Ongole",
+    course: "B.Tech in Computer Science and Engineering",
+  },
+  {
+    id: "iit-madras",
+    field: "Data Science",
+    school: "IIT Madras",
+    course: "BS in Data Science and Applications",
+  },
 ];
 
 export const recognition = [
-  { event: "Flipkart GRiD 8.0", result: "National semi-finalist in the AI Engineering track" },
-  { event: "Ideathon 3.0", result: "Runner-up in Data Science at RV University, Bengaluru" },
-  { event: "MumbaiHacks 2025", result: "Round 2 participant in the agentic AI hackathon" },
+  {
+    id: "flipkart",
+    event: "Flipkart GRiD 8.0",
+    result: "National semi-finalist",
+    detail: "AI Engineering track",
+  },
+  {
+    id: "ideathon",
+    event: "Ideathon 3.0",
+    result: "Data Science runner-up",
+    detail: "RV University, Bengaluru",
+  },
+  {
+    id: "mumbaihacks",
+    event: "MumbaiHacks 2025",
+    result: "Round 2 participant",
+    detail: "Agentic AI hackathon",
+  },
 ];
 
 export const skills = [

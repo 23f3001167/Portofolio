@@ -1,11 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { profile, skills } from "@/data/profile";
 
 export function Skills() {
   const [term, setTerm] = useState("");
   const [group, setGroup] = useState("All");
+  useEffect(() => {
+    function sync() {
+      const found = skills.find(
+        ([label]) => location.hash === "#skills-" + encodeURIComponent(label),
+      );
+      if (found || location.hash === "#skills") {
+        setTerm("");
+        setGroup(found?.[0] ?? "All");
+        if (found) document.getElementById("skills")?.scrollIntoView();
+      }
+    }
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const matches = skills
     .filter(([name]) => group === "All" || group === name)
     .map(([name, items]) => ({

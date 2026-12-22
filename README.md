@@ -30,6 +30,8 @@ The tests read the output from the most recent build. Rebuild after changing con
 | --- | --- |
 | `data/profile.ts` | Name, contact links, work history, degrees, certificates, achievements and skills |
 | `data/projects.ts` | Project descriptions, stack, repository and URL slug for each case study |
+| `app/opengraph-image.tsx` | Social preview generated at build time |
+| `components/PortfolioFeatures.tsx` | Research guide and email drafts |
 | `app/layout.tsx` | Shared navigation, footer, fonts and metadata |
 | `app/page.tsx` | Homepage content and section order |
 | `app/projects/page.tsx` | All projects |
