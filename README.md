@@ -1,6 +1,6 @@
 # Thanoj Kumar · Portfolio
 
-Personal portfolio of Malireddy Thanoj Kumar. The project is a static site with a custom interactive mathematical sculpture and project case studies.
+Personal portfolio of Malireddy Thanoj Kumar. The project is a static site with a custom interactive mathematical sculpture, project case studies and a printable résumé.
 
 ## Local preview
 
@@ -17,4 +17,5 @@ Import this repository from the account that owns it, use the repository root an
 - Edit public/index.html for the introduction, experience, education and contact details.
 - Edit public/projects.js for project cards and case studies.
 - The rotating artwork is drawn locally by public/knot.js. It supports dragging, keyboard controls and reduced motion.
+- Replace public/Thanoj-Kumar-Resume.pdf to update the download. Review personal information before committing.
 - DM Sans is included under the SIL Open Font License in public/fonts/OFL.txt.
