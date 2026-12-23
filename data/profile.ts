@@ -4,7 +4,7 @@ export const profile = {
   title: "AI Engineer & Full-Stack Developer",
   location: "Kakinada, India",
   email: "thanojkumar1379@gmail.com",
-  github: "https://github.com/23f3001167",
+  github: "https://github.com/thanoj44",
   linkedin: "https://www.linkedin.com/in/thanoj-kumar-7446a12a4/",
   resume: "/Thanoj-Kumar-Resume.pdf",
   cv: "/Thanoj-Kumar-CV.pdf",
